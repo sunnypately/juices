@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Juice Apothecary — Cold-Press Therapeutics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede0;
+    --cream-dark: #e8dcc4;
+    --paper: #faf6ec;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --moss: #4a5d3a;
+    --moss-dark: #36462a;
+    --rust: #b8552a;
+    --amber: #c89545;
+    --berry: #6b2438;
+    --line: #c4b89c;
+    --line-soft: #d8cdb4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(184, 85, 42, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(74, 93, 58, 0.05) 0%, transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .header-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--moss);
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  h1 .ampersand {
+    font-style: italic;
+    color: var(--rust);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto;
+    color: var(--rust);
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Yield Control */
+  .yield-bar {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 24px 32px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .yield-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--moss-dark);
+  }
+
+  .yield-label strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .yield-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .yield-btn {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .yield-btn:hover {
+    background: var(--moss);
+    color: var(--cream);
+    border-color: var(--moss);
+  }
+
+  .yield-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--ink);
+    min-width: 130px;
+    text-align: center;
+  }
+
+  .yield-display .unit {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-left: 4px;
+  }
+
+  .unit-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .unit-toggle button {
+    background: var(--paper);
+    border: none;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+
+  .unit-toggle button.active {
+    background: var(--moss);
+    color: var(--cream);
+  }
+
+  /* Filter Tabs */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 10px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 2px;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--moss);
+    color: var(--moss-dark);
+  }
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* Recipe Grid */
+  .recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 32px;
+  }
+
+  .recipe-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 36px 32px 32px;
+    position: relative;
+    transition: all 0.3s;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(74, 93, 58, 0.12), 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  .recipe-card::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .recipe-tag {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--rust);
+    text-transform: lowercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .recipe-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .recipe-latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .recipe-description {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 14px 0;
+  }
+
+  .ingredients-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moss-dark);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredient-list {
+    list-style: none;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--line-soft);
+    font-size: 14px;
+  }
+
+  .ingredient-list li:last-child { border-bottom: none; }
+
+  .ingredient-name {
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+  }
+
+  .ingredient-name .note {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-left: 4px;
+  }
+
+  .ingredient-amount {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--rust);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .benefits {
+    position: relative;
+    z-index: 1;
+  }
+
+  .benefits-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moss-dark);
+    margin-bottom: 10px;
+  }
+
+  .benefits-list {
+    list-style: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .benefits-list li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+
+  .benefits-list li::before {
+    content: '❋';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-style: normal;
+    font-size: 12px;
+  }
+
+  .recipe-method {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    color: var(--moss-dark);
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+  }
+
+  .recipe-method::before {
+    content: '✎ ';
+    color: var(--rust);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  footer .disclaimer {
+    max-width: 600px;
+    margin: 12px auto 0;
+    font-size: 12px;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* Yield indicator pulse */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .updating .ingredient-amount {
+    animation: pulse 0.3s ease;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 40px 20px; }
+    .yield-bar { padding: 20px; flex-direction: column; align-items: stretch; }
+    .yield-controls { justify-content: center; }
+    .recipes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>The Juice <span class="ampersand">&amp;</span> Apothecary</h1>
+    <div class="divider">❋</div>
+  </header>
+
+  <div class="yield-bar">
+    <div class="yield-label">
+      Adjust your <strong>yield</strong> — every measurement scales accordingly
+    </div>
+    <div class="yield-controls">
+      <button class="yield-btn" onclick="adjustYield(-1)">−</button>
+      <div class="yield-display">
+        <span id="yieldValue">16</span><span class="unit" id="yieldUnit">oz</span>
+      </div>
+      <button class="yield-btn" onclick="adjustYield(1)">+</button>
+      <div class="unit-toggle">
+        <button class="active" data-unit="oz" onclick="setUnit('oz')">OZ</button>
+        <button data-unit="ml" onclick="setUnit('ml')">ML</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" onclick="filterRecipes('all')">All Recipes</button>
+    <button class="filter-btn" data-filter="immunity" onclick="filterRecipes('immunity')">Immunity</button>
+    <button class="filter-btn" data-filter="inflammation" onclick="filterRecipes('inflammation')">Anti-Inflammatory</button>
+    <button class="filter-btn" data-filter="focus" onclick="filterRecipes('focus')">Focus &amp; Clarity</button>
+    <button class="filter-btn" data-filter="digestion" onclick="filterRecipes('digestion')">Digestion</button>
+    <button class="filter-btn" data-filter="ayurvedic" onclick="filterRecipes('ayurvedic')">Ayurvedic</button>
+    <button class="filter-btn" data-filter="detox" onclick="filterRecipes('detox')">Detox</button>
+  </div>
+
+  <div class="recipes" id="recipesGrid"></div>
+
+  <footer>
+    <div class="divider">❋</div>
+    <div>Pressed slow, taken seriously.</div>
+  </footer>
+
+</div>
+
+<script>
+  // Base recipe data — all ingredient amounts are calibrated per 16oz (473ml) yield.
+  // Yields scale linearly from this baseline.
+  const BASE_YIELD_OZ = 16;
+  let currentYield = 16;
+  let currentUnit = 'oz';
+  let currentFilter = 'all';
+
+  const recipes = [
+    {
+      category: 'immunity',
+      tag: 'for immunity',
+      name: 'The Citadel',
+      latin: 'Citrus aurantium · Zingiber officinale',
+      description: 'A bracing morning tonic built around the synergy of vitamin C and gingerol — the classic cold-and-flu defense, sharpened with cayenne for circulatory warmth.',
+      ingredients: [
+        { name: 'Orange', note: 'peeled', amount: 2, unit: 'medium' },
+        { name: 'Lemon', note: 'peeled', amount: 1, unit: 'medium' },
+        { name: 'Ginger root', note: '', amount: 1.5, unit: 'inch' },
+        { name: 'Turmeric root', note: 'or ½ tsp powder', amount: 0.75, unit: 'inch' },
+        { name: 'Carrot', note: '', amount: 2, unit: 'medium' },
+        { name: 'Cayenne', note: 'stirred in after', amount: 0.125, unit: 'tsp' }
+      ],
+      benefits: [
+        'High-dose vitamin C and bioflavonoids',
+        'Gingerol & curcumin: antiviral, antioxidant',
+        'Black pepper pinch boosts curcumin uptake 20×'
+      ],
+      method: 'Press citrus last to preserve aromatic oils. Add a crack of black pepper.'
+    },
+    {
+      category: 'immunity',
+      tag: 'for immunity',
+      name: 'Fire Cider',
+      latin: 'Allium · Capsicum · Acetum',
+      description: 'A punchy, savory pressing inspired by traditional fire cider. Best taken in 2-oz shots rather than long pours — small dose, large effect.',
+      ingredients: [
+        { name: 'Beet', note: 'small', amount: 1, unit: 'medium' },
+        { name: 'Apple', note: 'green preferred', amount: 1, unit: 'medium' },
+        { name: 'Lemon', note: 'peeled', amount: 1, unit: 'medium' },
+        { name: 'Ginger root', note: '', amount: 2, unit: 'inch' },
+        { name: 'Garlic clove', note: 'optional, bold', amount: 1, unit: 'clove' },
+        { name: 'Horseradish root', note: 'optional', amount: 0.5, unit: 'inch' }
+      ],
+      benefits: [
+        'Allicin (garlic) — broad antimicrobial activity',
+        'Beet nitrates support circulation & oxygenation',
+        'Sinopulmonary clearing from horseradish'
+      ],
+      method: 'Sip slow — this one bites. Cut with sparkling water if needed.'
+    },
+    {
+      category: 'inflammation',
+      tag: 'anti-inflammatory',
+      name: 'Golden Hour',
+      latin: 'Curcuma longa · Ananas comosus',
+      description: 'A deep, golden press combining curcumin and bromelain — two of the best-studied natural anti-inflammatory compounds. Particularly favored post-workout or for joint discomfort.',
+      ingredients: [
+        { name: 'Pineapple', note: 'cored', amount: 2, unit: 'cup' },
+        { name: 'Turmeric root', note: '', amount: 2, unit: 'inch' },
+        { name: 'Ginger root', note: '', amount: 1, unit: 'inch' },
+        { name: 'Carrot', note: '', amount: 2, unit: 'medium' },
+        { name: 'Lemon', note: 'peeled', amount: 0.5, unit: 'medium' },
+        { name: 'Black pepper', note: 'essential', amount: 0.125, unit: 'tsp' }
+      ],
+      benefits: [
+        'Curcumin: COX-2 and NF-κB pathway modulation',
+        'Bromelain: enzymatic anti-inflammatory action',
+        'Pair with a fat (coconut, ghee) for absorption'
+      ],
+      method: 'Stir in a small spoon of coconut oil — curcumin is fat-soluble.'
+    },
+    {
+      category: 'inflammation',
+      tag: 'anti-inflammatory',
+      name: 'The Cardinal',
+      latin: 'Beta vulgaris · Prunus cerasus',
+      description: 'A deeply red, earthy pressing rich in betalains and anthocyanins. Tart cherry adds anti-inflammatory polyphenols associated with sleep quality and muscle recovery.',
+      ingredients: [
+        { name: 'Beet', note: 'tops removed', amount: 1, unit: 'medium' },
+        { name: 'Tart cherries', note: 'pitted', amount: 1, unit: 'cup' },
+        { name: 'Apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Ginger root', note: '', amount: 1, unit: 'inch' },
+        { name: 'Lemon', note: 'peeled', amount: 0.5, unit: 'medium' },
+        { name: 'Mint leaves', note: 'small handful', amount: 8, unit: 'leaves' }
+      ],
+      benefits: [
+        'Betalains — potent anti-inflammatory pigments',
+        'Anthocyanins for joint & muscle recovery',
+        'Natural melatonin precursors from cherry'
+      ],
+      method: 'A nighttime pour — the tart cherry encourages restful sleep.'
+    },
+    {
+      category: 'focus',
+      tag: 'for clarity',
+      name: 'The Scholar',
+      latin: 'Beta vulgaris · Mentha piperita',
+      description: 'Dietary nitrates from beet improve cerebral blood flow, while peppermint and lemon lift mental alertness. A composed, balanced press for sustained cognitive work.',
+      ingredients: [
+        { name: 'Beet', note: '', amount: 1, unit: 'medium' },
+        { name: 'Celery stalks', note: '', amount: 3, unit: 'stalks' },
+        { name: 'Cucumber', note: '', amount: 0.5, unit: 'medium' },
+        { name: 'Apple', note: 'green', amount: 1, unit: 'medium' },
+        { name: 'Lemon', note: 'peeled', amount: 0.5, unit: 'medium' },
+        { name: 'Mint leaves', note: '', amount: 12, unit: 'leaves' }
+      ],
+      benefits: [
+        'Nitrate → nitric oxide → cerebral perfusion',
+        'L-theanine analogs from greens calm without sedation',
+        'Mint enhances alertness & olfactory focus'
+      ],
+      method: 'Drink within 20 min for full nitrate availability.'
+    },
+    {
+      category: 'focus',
+      tag: 'for clarity',
+      name: 'Green Mind',
+      latin: 'Spinacia · Petroselinum · Malus',
+      description: 'A vegetal, brightly green press rich in folate, magnesium, and dietary nitrates — nutrients linked to mood regulation and neurological function.',
+      ingredients: [
+        { name: 'Spinach', note: 'packed', amount: 2, unit: 'cup' },
+        { name: 'Kale leaves', note: 'destemmed', amount: 4, unit: 'leaves' },
+        { name: 'Celery stalks', note: '', amount: 2, unit: 'stalks' },
+        { name: 'Cucumber', note: '', amount: 0.5, unit: 'medium' },
+        { name: 'Green apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Parsley', note: 'small bunch', amount: 0.25, unit: 'cup' },
+        { name: 'Lemon', note: 'peeled', amount: 0.5, unit: 'medium' }
+      ],
+      benefits: [
+        'Folate & B-vitamins for neurotransmitter synthesis',
+        'Magnesium: synaptic and stress regulation',
+        'Chlorophyll — gentle blood-building support'
+      ],
+      method: 'Roll leafy greens tight before feeding the chute — better yield.'
+    },
+    {
+      category: 'digestion',
+      tag: 'for digestion',
+      name: 'The Settler',
+      latin: 'Ananas · Foeniculum · Mentha',
+      description: 'A calming, sweet-anise press built around bromelain and fennel. Pineapple\'s digestive enzyme activity is genuinely measurable; fennel quiets bloat.',
+      ingredients: [
+        { name: 'Pineapple', note: 'cored', amount: 2, unit: 'cup' },
+        { name: 'Fennel bulb', note: '', amount: 0.5, unit: 'medium' },
+        { name: 'Cucumber', note: '', amount: 1, unit: 'medium' },
+        { name: 'Mint leaves', note: 'generous', amount: 15, unit: 'leaves' },
+        { name: 'Ginger root', note: '', amount: 0.75, unit: 'inch' },
+        { name: 'Lime', note: 'peeled', amount: 0.5, unit: 'medium' }
+      ],
+      benefits: [
+        'Bromelain — proteolytic enzymatic activity',
+        'Fennel anethole eases bloating & gas',
+        'Mint relaxes lower esophageal sphincter'
+      ],
+      method: 'Press 20 min after a heavy meal, not on a full stomach.'
+    },
+    {
+      category: 'detox',
+      tag: 'for cleansing',
+      name: 'The Liver Tonic',
+      latin: 'Beta · Daucus · Citrus',
+      description: 'A traditional combination supporting Phase II liver detoxification. Beet betalains, carrot carotenoids, and citrus glutathione precursors work in concert.',
+      ingredients: [
+        { name: 'Beet', note: '', amount: 1, unit: 'medium' },
+        { name: 'Carrot', note: '', amount: 3, unit: 'medium' },
+        { name: 'Apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Lemon', note: 'with rind', amount: 0.5, unit: 'medium' },
+        { name: 'Ginger root', note: '', amount: 1, unit: 'inch' },
+        { name: 'Dandelion greens', note: 'optional, bitter', amount: 1, unit: 'cup' }
+      ],
+      benefits: [
+        'Betaine supports liver methylation pathways',
+        'Carotenoids: hepatic antioxidant defense',
+        'Bitter greens stimulate bile flow'
+      ],
+      method: 'Take on an empty stomach for best uptake.'
+    },
+    {
+      category: 'immunity',
+      tag: 'for immunity',
+      name: 'Wellness Shot',
+      latin: 'Zingiber · Curcuma · Citrus',
+      description: 'A concentrated 2-oz press taken neat. The smallest pour in the compendium and the most potent — keep a small glass in the fridge daily through cold season.',
+      ingredients: [
+        { name: 'Ginger root', note: '', amount: 4, unit: 'inch' },
+        { name: 'Turmeric root', note: '', amount: 2, unit: 'inch' },
+        { name: 'Lemon', note: 'peeled', amount: 2, unit: 'medium' },
+        { name: 'Orange', note: 'peeled', amount: 1, unit: 'medium' },
+        { name: 'Cayenne', note: 'after pressing', amount: 0.25, unit: 'tsp' },
+        { name: 'Black pepper', note: '', amount: 0.125, unit: 'tsp' }
+      ],
+      benefits: [
+        'High-density concentration of gingerol & curcumin',
+        'Acute vitamin C bolus',
+        'Thermogenic warming from cayenne'
+      ],
+      method: 'Yields multiple 2-oz shots. Store in glass; consume within 3 days.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'tridoshic · ayurvedic',
+      name: 'Amrita',
+      latin: 'अमृत · "nectar of immortality"',
+      description: 'A classical tridoshic blend balancing Vata, Pitta, and Kapha. Built on amla — the highest natural source of vitamin C and a primary rasayana (rejuvenative) in Ayurveda. Said to support ojas, the vital essence.',
+      ingredients: [
+        { name: 'Amla', note: 'Indian gooseberry, fresh', amount: 4, unit: 'medium' },
+        { name: 'Apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Mint leaves', note: 'pudina', amount: 12, unit: 'leaves' },
+        { name: 'Ginger root', note: 'adrak', amount: 1, unit: 'inch' },
+        { name: 'Cucumber', note: '', amount: 0.5, unit: 'medium' },
+        { name: 'Rock salt', note: 'sendha namak, after', amount: 0.125, unit: 'tsp' },
+        { name: 'Honey', note: 'raw, stirred in', amount: 1, unit: 'tsp' }
+      ],
+      benefits: [
+        'Amla: 20× the vitamin C of orange, primary rasayana',
+        'Balances all three doshas equally',
+        'Supports ojas, agni (digestive fire), and sattva'
+      ],
+      method: 'If fresh amla is unavailable, substitute 2 tbsp amla powder stirred in.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'pitta · cooling',
+      name: 'Sheetala',
+      latin: 'शीतल · "the cooling one"',
+      description: 'A Pitta-pacifying summer pressing designed to cool internal heat (ushna). Aloe, coconut water, and cucumber form the classical cooling triad — particularly useful for acid reflux, skin heat, and irritability.',
+      ingredients: [
+        { name: 'Cucumber', note: 'kheera', amount: 2, unit: 'medium' },
+        { name: 'Aloe vera gel', note: 'inner fillet only', amount: 2, unit: 'tbsp' },
+        { name: 'Coconut water', note: 'stirred in after', amount: 4, unit: 'oz' },
+        { name: 'Green apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Mint leaves', note: 'pudina', amount: 20, unit: 'leaves' },
+        { name: 'Fennel seeds', note: 'saunf, soaked', amount: 1, unit: 'tsp' },
+        { name: 'Lime', note: 'peeled, small amount', amount: 0.25, unit: 'medium' }
+      ],
+      benefits: [
+        'Cools excess Pitta (heat, inflammation, acidity)',
+        'Aloe (kumari): soothes gut lining, supports liver',
+        'Fennel reduces ama (toxic residue) without heating'
+      ],
+      method: 'Best in summer, late morning. Avoid in winter or if running cold.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'kapha · warming',
+      name: 'Trikatu',
+      latin: 'त्रिकटु · "three pungents"',
+      description: 'A Kapha-reducing press built on the classical trikatu formula — ginger, black pepper, and long pepper. Stokes agni (digestive fire), clears congestion, and breaks up stagnant Kapha. Bold and warming.',
+      ingredients: [
+        { name: 'Ginger root', note: 'adrak, generous', amount: 3, unit: 'inch' },
+        { name: 'Lemon', note: 'peeled', amount: 1, unit: 'medium' },
+        { name: 'Pineapple', note: 'cored', amount: 1, unit: 'cup' },
+        { name: 'Carrot', note: '', amount: 2, unit: 'medium' },
+        { name: 'Turmeric root', note: 'haldi', amount: 1, unit: 'inch' },
+        { name: 'Black pepper', note: 'kali mirch, stirred in', amount: 0.25, unit: 'tsp' },
+        { name: 'Pippali', note: 'long pepper, or extra black', amount: 0.125, unit: 'tsp' },
+        { name: 'Honey', note: 'raw, never heated', amount: 1, unit: 'tsp' }
+      ],
+      benefits: [
+        'Trikatu: classical digestive & metabolic stimulant',
+        'Reduces Kapha — congestion, sluggishness, weight',
+        'Kindles agni, clears srotas (channels)'
+      ],
+      method: 'Morning press for Kapha types or damp weather. Avoid with Pitta excess.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'vata · grounding',
+      name: 'Madhura',
+      latin: 'मधुर · "the sweet one"',
+      description: 'A Vata-pacifying press emphasizing the sweet (madhura) taste — grounding, nourishing, and stabilizing for anxiety, dryness, and depleted states. Roots and sweet fruits anchor a restless nervous system.',
+      ingredients: [
+        { name: 'Carrot', note: 'gajar', amount: 4, unit: 'medium' },
+        { name: 'Beet', note: 'chukandar', amount: 1, unit: 'medium' },
+        { name: 'Apple', note: 'red, sweet', amount: 1, unit: 'medium' },
+        { name: 'Ginger root', note: 'small amount', amount: 0.5, unit: 'inch' },
+        { name: 'Cardamom pods', note: 'elaichi, crushed', amount: 3, unit: 'pods' },
+        { name: 'Cinnamon', note: 'dalchini, stirred in', amount: 0.25, unit: 'tsp' },
+        { name: 'Ghee', note: 'pinch, melted in', amount: 0.5, unit: 'tsp' }
+      ],
+      benefits: [
+        'Grounds Vata: anxiety, insomnia, dry skin, depletion',
+        'Sweet & warming roots build ojas',
+        'Cardamom & ghee carry nutrients into deep tissue'
+      ],
+      method: 'Drink warm if possible — never iced for Vata. Best mid-morning.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'ayurvedic · liver',
+      name: 'Bitter Karela',
+      latin: 'करेला · Momordica charantia',
+      description: 'A traditional Guyanese-Indian bitter press — karela (bitter melon) is the classical Ayurvedic herb for diabetes, blood sugar, and liver heat. The bitterness is the medicine. Cut with apple and citrus, but it should still taste assertive.',
+      ingredients: [
+        { name: 'Karela', note: 'bitter melon, seeded', amount: 0.5, unit: 'medium' },
+        { name: 'Green apple', note: '', amount: 2, unit: 'medium' },
+        { name: 'Cucumber', note: '', amount: 1, unit: 'medium' },
+        { name: 'Spinach', note: 'palak', amount: 1, unit: 'cup' },
+        { name: 'Lime', note: 'peeled', amount: 1, unit: 'medium' },
+        { name: 'Ginger root', note: '', amount: 1, unit: 'inch' },
+        { name: 'Curry leaves', note: 'kadi patta, optional', amount: 8, unit: 'leaves' }
+      ],
+      benefits: [
+        'Charantin & polypeptide-p: blood glucose support',
+        'Bitter taste (tikta) clears Pitta and ama from liver',
+        'Traditional Caribbean-Indian remedy for "sugar"'
+      ],
+      method: 'Start small — ¼ karela first time. Empty stomach, morning.'
+    },
+    {
+      category: 'ayurvedic',
+      tag: 'ayurvedic · digestive',
+      name: 'CCF Tonic',
+      latin: 'Coriandrum · Cuminum · Foeniculum',
+      description: 'The cooling cousin of the classical CCF tea — coriander, cumin, fennel — adapted for the juicer. Tridoshic, gently detoxifying, and the most-prescribed digestive formula in Ayurveda. Pairs the seed infusion with cucumber and cilantro juice.',
+      ingredients: [
+        { name: 'Coriander seeds', note: 'dhania, soaked overnight', amount: 1, unit: 'tsp' },
+        { name: 'Cumin seeds', note: 'jeera, soaked', amount: 1, unit: 'tsp' },
+        { name: 'Fennel seeds', note: 'saunf, soaked', amount: 1, unit: 'tsp' },
+        { name: 'Cucumber', note: '', amount: 1.5, unit: 'medium' },
+        { name: 'Cilantro', note: 'fresh dhania, packed', amount: 0.5, unit: 'cup' },
+        { name: 'Green apple', note: '', amount: 1, unit: 'medium' },
+        { name: 'Lime', note: 'peeled', amount: 0.5, unit: 'medium' },
+        { name: 'Rock salt', note: 'sendha namak', amount: 0.125, unit: 'tsp' }
+      ],
+      benefits: [
+        'Tridoshic — safe for all constitutions',
+        'Reduces ama (digestive toxins) and water retention',
+        'Cilantro chelates heavy metals; cumin kindles agni'
+      ],
+      method: 'Soak seeds overnight in ½ cup water. Add seeds + soak water to chute.'
+    }
+  ];
+
+  // Format amount nicely — fractions for small whole-ish numbers, decimals otherwise
+  function formatAmount(num) {
+    if (num === 0) return '0';
+    if (num < 0.1) return num.toFixed(2);
+    if (num < 1) {
+      // Try common fractions
+      const fractions = [
+        [0.125, '⅛'], [0.25, '¼'], [0.333, '⅓'], [0.5, '½'],
+        [0.667, '⅔'], [0.75, '¾']
+      ];
+      for (const [val, str] of fractions) {
+        if (Math.abs(num - val) < 0.05) return str;
+      }
+      return num.toFixed(2);
+    }
+    if (num < 10) {
+      const rounded = Math.round(num * 4) / 4;
+      const whole = Math.floor(rounded);
+      const frac = rounded - whole;
+      const fracMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+      if (frac === 0) return whole.toString();
+      if (whole === 0) return fracMap[frac] || rounded.toFixed(1);
+      return whole + (fracMap[frac] ? ' ' + fracMap[frac] : '.' + Math.round(frac * 10));
+    }
+    return Math.round(num).toString();
+  }
+
+  // Pluralize units when needed
+  function formatUnit(unit, amount) {
+    const noPlural = ['tsp', 'tbsp', 'cup', 'inch', 'oz', 'ml'];
+    if (noPlural.includes(unit)) return unit;
+    if (amount === 1 || amount < 1) return unit;
+    if (unit === 'medium') return 'medium';
+    if (unit === 'leaves') return 'leaves';
+    if (unit === 'clove') return amount > 1 ? 'cloves' : 'clove';
+    if (unit === 'stalks') return amount === 1 ? 'stalk' : 'stalks';
+    if (unit === 'pods') return amount === 1 ? 'pod' : 'pods';
+    return unit + (unit.endsWith('s') ? '' : 's');
+  }
+
+  function renderRecipes() {
+    const scale = currentYield / BASE_YIELD_OZ;
+    const grid = document.getElementById('recipesGrid');
+    const filtered = currentFilter === 'all'
+      ? recipes
+      : recipes.filter(r => r.category === currentFilter);
+
+    grid.innerHTML = filtered.map(r => `
+      <div class="recipe-card" data-category="${r.category}">
+        <div class="recipe-tag">— ${r.tag} —</div>
+        <div class="recipe-name">${r.name}</div>
+        <div class="recipe-latin">${r.latin}</div>
+        <div class="recipe-description">${r.description}</div>
+
+        <div class="ingredients-label">— Ingredients —</div>
+        <ul class="ingredient-list">
+          ${r.ingredients.map(ing => {
+            const scaledAmt = ing.amount * scale;
+            return `
+              <li>
+                <span class="ingredient-name">
+                  ${ing.name}${ing.note ? `<span class="note">, ${ing.note}</span>` : ''}
+                </span>
+                <span class="ingredient-amount">${formatAmount(scaledAmt)} ${formatUnit(ing.unit, scaledAmt)}</span>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+
+        <div class="benefits">
+          <div class="benefits-label">— Therapeutic Notes —</div>
+          <ul class="benefits-list">
+            ${r.benefits.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="recipe-method">${r.method}</div>
+      </div>
+    `).join('');
+  }
+
+  function adjustYield(delta) {
+    const step = currentUnit === 'oz' ? 2 : 50;
+    const min = currentUnit === 'oz' ? 4 : 100;
+    const max = currentUnit === 'oz' ? 64 : 2000;
+
+    let newVal = currentYield + (delta * step);
+    if (currentUnit === 'ml') newVal = currentYield / 29.5735 + (delta * step / 29.5735);
+
+    // Actually, simpler: keep internal state in oz, just step by unit-appropriate amount
+    if (currentUnit === 'oz') {
+      currentYield = Math.max(4, Math.min(64, currentYield + (delta * 2)));
+    } else {
+      // ml mode — step by 50ml
+      const currentMl = currentYield * 29.5735;
+      const newMl = Math.max(100, Math.min(2000, currentMl + (delta * 50)));
+      currentYield = newMl / 29.5735;
+    }
+
+    updateYieldDisplay();
+    renderRecipes();
+  }
+
+  function setUnit(unit) {
+    currentUnit = unit;
+    document.querySelectorAll('.unit-toggle button').forEach(b => {
+      b.classList.toggle('active', b.dataset.unit === unit);
+    });
+    updateYieldDisplay();
+  }
+
+  function updateYieldDisplay() {
+    const display = document.getElementById('yieldValue');
+    const unitEl = document.getElementById('yieldUnit');
+    if (currentUnit === 'oz') {
+      display.textContent = Math.round(currentYield);
+      unitEl.textContent = 'oz';
+    } else {
+      display.textContent = Math.round(currentYield * 29.5735);
+      unitEl.textContent = 'ml';
+    }
+  }
+
+  function filterRecipes(category) {
+    currentFilter = category;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === category);
+    });
+    renderRecipes();
+  }
+
+  // Initial render
+  updateYieldDisplay();
+  renderRecipes();
+</script>
+
+</body>
+</html>
